@@ -21,6 +21,8 @@ class CategoryForm
                 TextInput::make('slug')
                     ->required(),
                 FileUpload::make('image')
+                    ->disk('public')
+                    ->directory('categories')
                     ->image(),
 
                 Toggle::make('status')

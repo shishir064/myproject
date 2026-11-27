@@ -66,6 +66,8 @@ class ProductForm
                                     FileUpload::make('images')
                                         ->label('Upload Product Images')
                                         ->image()
+                                        ->disk('public')
+                                        ->directory('products')
                                         ->multiple()
                                         ->reorderable()
                                         ->maxFiles(5)

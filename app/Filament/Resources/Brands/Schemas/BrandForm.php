@@ -29,6 +29,7 @@ class BrandForm
 
                 FileUpload::make('image')
                     ->image()
+                    ->disk('public')
                     ->directory('brands')
                     ->imageEditor()
                     ->nullable(),
