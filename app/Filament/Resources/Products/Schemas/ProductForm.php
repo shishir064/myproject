@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Products\Schemas;
 use App\Models\Product;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
-use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -64,14 +63,17 @@ class ProductForm
                                     //     ->visibility('public')
                                     //     ->columnSpanFull(),
                                     FileUpload::make('images')
-                                        ->label('Upload Product Images')
-                                        ->image()
-                                        ->disk('public')
-                                        ->directory('products')
-                                        ->multiple()
-                                        ->reorderable()
-                                        ->maxFiles(5)
-                                        ->imageEditor(),
+    ->label('Upload Product Images')
+    ->image()
+    ->disk('public')
+    ->visibility('public')
+    ->directory('products')
+    ->multiple()
+    ->reorderable()
+    ->maxFiles(5)
+    ->imageEditor()
+    ->openable()
+    ->downloadable(),
                                 ]),
 
                     ])

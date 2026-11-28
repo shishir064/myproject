@@ -18,7 +18,9 @@ class CategoriesTable
             ->columns([
                 TextColumn::make('name')
                     ->searchable()->sortable(),
-                ImageColumn::make('image'),
+                ImageColumn::make('image')
+                    ->disk('public')
+                    ->visibility('public'),
                 TextColumn::make('slug')
                     ->searchable(),
                 IconColumn::make('status')
